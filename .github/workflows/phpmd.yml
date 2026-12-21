@@ -47,10 +47,10 @@ jobs:
           tools: phpmd
 
       - name: Run PHPMD
-        run: phpmd . sarif codesize --reportfile phpmd-results.sarif
-        continue-on-error: true
+        run: phpmd analyze . --ruleset codesize --format sarif --reportfile-sarif phpmd-results.sarif --ignore-violations-on-exit
 
       - name: Upload analysis results to GitHub
+        if: ${{ hashFiles('phpmd-results.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: phpmd-results.sarif
